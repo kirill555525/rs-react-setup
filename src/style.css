@@ -1,0 +1,30 @@
+main {
+  max-width: 640px;
+  margin: 40px auto;
+  padding: 12px;
+  font-family: Arial, sans-serif;
+}
+
+form,
+li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+input,
+button,
+select {
+  padding: 8px;
+  font: inherit;
+}
+
+ul {
+  padding: 0;
+}
+
+[role='alert'] {
+  color: darkred;
+}
