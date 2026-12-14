@@ -29,9 +29,7 @@ export function SearchBar({ onSearch }: Props) {
       <select
         aria-label="Units"
         value={units}
-        onChange={(event) =>
-          setUnits(event.target.value === 'metric' ? 'metric' : 'imperial')
-        }
+        onChange={(event) => setUnits(event.target.value === 'metric' ? 'metric' : 'imperial')}
       >
         <option value="metric">Metric (°C)</option>
         <option value="imperial">Imperial (°F)</option>
