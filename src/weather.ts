@@ -41,7 +41,7 @@ export async function getWeather(city: City, units: Units, signal: AbortSignal) 
   const { temperature_2m: temp, weather_code: code } = data.current;
 
   if (!Number.isFinite(temp) || !Number.isFinite(code)) {
-    throw new Error('Invalid weather');
+    throw new TypeError('Invalid weather');
   }
 
   const tempC = units === 'metric' ? temp : ((temp - 32) * 5) / 9;
