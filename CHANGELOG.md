@@ -69,3 +69,20 @@
 - **Concepts explained:** The router uses the root fallback for an unknown path while retaining the shared layout.
 - **TODO:** Plan the catalog URL schema and loading from the API. Unit testing strategy and Playwright scope and structure remain open for their respective steps.
 - **Skills used:** /review
+
+## 2026-12-20 — Catalog URL schema
+
+- **Did:** Recorded the URL schema for the catalog, search results, and selected character.
+- **Options considered:** Page number in the query string versus the path. Compared sharing and reopening links, browser history, and preserving the page and search when closing details. Both options use a path parameter for the character ID and a query parameter for search.
+- **Decision & justification:** «Я выбираю вариант A, поскольку пагинация и поиск являются параметрами отображения коллекции, а не отдельными ресурсами».
+- **Concepts explained:** The path selects the view and character, while `page` and `search` describe the collection shown. The first page must be explicit in the URL, and changing the search resets it to 1.
+- **TODO:** Inspect and render the first API page, then connect the validated URL parameters. Unit testing strategy and Playwright scope and structure remain open for their respective steps.
+
+## 2026-12-20 — Character response type review
+
+- **Did:** Reviewed the student's `Character` and `CharacterPage` types against the Rick and Morty API response. Build, formatting, and Vitest passed. Oxlint flagged uppercase `Number` and `String` wrapper types.
+- **Options considered:** Model the API fields used by the catalog, and describe additional response fields when the application needs them.
+- **Decision & justification:** Kept the recorded URL decision and began with the fields used by the list and page count.
+- **Concepts explained:** Primitive TypeScript types, required fields in a structural type, excess property checks for object literals, and the distinction between the annotated shape and the runtime JSON.
+- **TODO:** Use lowercase primitive types, rerun lint, and implement the first character-page fetch.
+- **Skills used:** /review, /explain
