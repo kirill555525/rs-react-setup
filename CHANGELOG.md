@@ -42,3 +42,12 @@
 - **Concepts explained:** `getParentRoute` establishes the child's relationship and inherited types. `addChildren` registers the child in the tree the router traverses. `Outlet` renders the matching child.
 - **TODO:** Format `src/router.tsx`, then add the About route and navigation. Register the router type when introducing typed links.
 - **Skills used:** /review, /explain
+
+## 2026-12-20 — About route debugging
+
+- **Did:** Reproduced TS2305 while the saved `AboutPage.tsx` was empty. After the student saved the named export, TypeScript resolved the import and reported TS7006 for the untyped `props` parameter. After the student formatted the files, Oxfmt, Oxlint, and Vitest passed. TS7006 still blocks the build.
+- **Options considered:** Checked the import target and the named export expected by the router. The existing `App.tsx` demonstrates the same import and export pattern.
+- **Decision & justification:** Continued with the code-based routing choice already recorded.
+- **Concepts explained:** Named imports require a matching export. Component props need an explicit type when TypeScript cannot infer it, and the route definition does not supply an author name.
+- **TODO:** Decide where the author name comes from, resolve TS7006, and verify `/about` in the browser.
+- **Skills used:** /debug-coach
