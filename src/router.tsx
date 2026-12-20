@@ -4,13 +4,29 @@ import { AboutPage } from './AboutPage';
 import { RootLayout } from './RootLayout';
 import { NotFoundPage } from './NotFoundPage';
 import { fetchCharacterPage } from './characters';
+import { SearchForm } from './SearchForm';
 
 function CatalogRoute() {
   const { results, info } = indexRoute.useLoaderData();
   const { page, search } = indexRoute.useSearch();
+  const navigate = indexRoute.useNavigate();
+
+  function handleSearch(value: string) {
+    const term = value.trim();
+
+    void navigate({
+      to: '/',
+      search: { page: 1, search: term || undefined },
+    });
+  }
 
   return (
     <>
+      <SearchForm
+        initialSearch={search ?? ''}
+        onSearch={handleSearch}
+        key={search ?? ''}
+      ></SearchForm>
       <App characters={results} />
       <p>
         Page {page} of {info.pages}

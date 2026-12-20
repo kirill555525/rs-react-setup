@@ -166,3 +166,12 @@
 - **Concepts explained:** Search joins page as a loader dependency, so changing only the filter reloads the list. An omitted validation result key can leave a raw blank query parameter in generated links.
 - **TODO:** Add the search form with a reset to page 1 on submission.
 - **Skills used:** /review
+
+## 2026-12-21 — Search form review
+
+- **Did:** Reviewed the student's form and its callback in `CatalogRoute`. Build, Vitest, Oxlint, and Oxfmt passed. Chromium with a mocked API verified Enter, reset to page 1, restoration of the query and draft on browser Back, and clearing the filter. A mocked HTTP 404 displayed the router's generic error screen.
+- **Options considered:** Use local state for draft input and a callback for applying the search through the catalog route.
+- **Decision & justification:** Continued with the recorded URL-driven search design. The student built the controlled input and submit handler.
+- **Concepts explained:** The form reports the draft value through a callback. The catalog route applies a search by navigating with `page: 1` and the new filter. A key based on the applied filter resets the input when the URL changes.
+- **TODO:** Handle an empty search result and check that the user can edit the search again.
+- **Skills used:** /review, /explain
