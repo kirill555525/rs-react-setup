@@ -41,7 +41,7 @@ function isCharacter(value: unknown): value is Character {
 function isCharacterPage(value: unknown): value is CharacterPage {
   return (
     typeof value === 'object' &&
-    value != null &&
+    value !== null &&
     'results' in value &&
     Array.isArray(value.results) &&
     value.results.every(isCharacter) &&

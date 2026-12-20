@@ -104,3 +104,21 @@
 - **Concepts explained:** Safe property checks, `.every(isCharacter)`, and narrowing from `unknown` after a type predicate succeeds.
 - **TODO:** Use a strict comparison for the null check and connect the validated page request to the catalog.
 - **Skills used:** /review
+
+## 2026-12-20 — Catalog loader review
+
+- **Did:** Verified the student's index loader in Chromium with a mocked API response. Clicking Catalog from About sent `page=1` and displayed the starter heading. Opening About alone sent no character request.
+- **Options considered:** Attached the existing request to the index route's loader. The first page is fixed temporarily while the data flows into the catalog.
+- **Decision & justification:** Continued with the recorded TanStack Router and URL schema decisions.
+- **Concepts explained:** The matched route invokes its loader and holds the validated result for the catalog component.
+- **TODO:** Read the loader result in the catalog and render the character list. The existing `eqeqeq` warning still needs a strict null comparison.
+- **Skills used:** /review
+
+## 2026-12-20 — First character list review
+
+- **Did:** Reviewed the loader-to-component connection, character list, and updated starter test. Build, Vitest, Oxlint, and Oxfmt passed. Chromium with a mocked API response confirmed the page 1 request and the rendered character names and images.
+- **Options considered:** Read loader data in the catalog route component and pass the characters to `App` as props so the view can be rendered independently.
+- **Decision & justification:** The student connected the validated response to the list using the recorded code-based routing setup. The null check now uses strict comparison.
+- **Concepts explained:** Route-scoped loader data, typed props, and keyed list rendering.
+- **TODO:** Read and validate the page number from the URL, then add pagination controls. Unit testing strategy and E2E structure remain open for their respective steps.
+- **Skills used:** /review

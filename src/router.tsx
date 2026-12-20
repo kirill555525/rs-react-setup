@@ -3,13 +3,21 @@ import { App } from './App';
 import { AboutPage } from './AboutPage';
 import { RootLayout } from './RootLayout';
 import { NotFoundPage } from './NotFoundPage';
+import { fetchCharacterPage } from './characters';
+
+function CatalogRoute() {
+  const { results } = indexRoute.useLoaderData();
+
+  return <App characters={results}></App>;
+}
 
 const rootRoute = createRootRoute({ component: RootLayout, notFoundComponent: NotFoundPage });
 
 const indexRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/',
-  component: App,
+  loader: () => fetchCharacterPage(1),
+  component: CatalogRoute,
 });
 
 const aboutRoute = createRoute({
