@@ -2,8 +2,9 @@ import { createRootRoute, createRoute, createRouter } from '@tanstack/react-rout
 import { App } from './App';
 import { AboutPage } from './AboutPage';
 import { RootLayout } from './RootLayout';
+import { NotFoundPage } from './NotFoundPage';
 
-const rootRoute = createRootRoute({ component: RootLayout });
+const rootRoute = createRootRoute({ component: RootLayout, notFoundComponent: NotFoundPage });
 
 const indexRoute = createRoute({
   getParentRoute: () => rootRoute,

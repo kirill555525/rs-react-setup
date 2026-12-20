@@ -60,3 +60,12 @@
 - **Concepts explained:** Module augmentation, interface merging, the type query `typeof router`, and compile-time checks for route links. A temporary TypeScript check confirmed that `/abotu` is rejected with `Register` and accepted without it.
 - **TODO:** Add and verify the local 404 screen. URL schema, testing strategy, and E2E structure remain open for their respective steps.
 - **Skills used:** /review, /explain
+
+## 2026-12-20 — Not-found screen review
+
+- **Did:** Reviewed the 404 component and its registration at the root. Build, Oxfmt, Oxlint, and Vitest passed. Chromium confirmed the 404 screen on unknown paths, the shared navigation, and the return link to the catalog.
+- **Options considered:** A root `notFoundComponent` for unknown paths, as documented in the TanStack Router not-found guide.
+- **Decision & justification:** The student added the task's not-found screen to the existing code-defined route tree.
+- **Concepts explained:** The router uses the root fallback for an unknown path while retaining the shared layout.
+- **TODO:** Plan the catalog URL schema and loading from the API. Unit testing strategy and Playwright scope and structure remain open for their respective steps.
+- **Skills used:** /review
