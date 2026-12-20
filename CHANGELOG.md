@@ -157,3 +157,12 @@
 - **Concepts explained:** Application search parameters and API filters serve different URLs. `URLSearchParams` encodes parameter values.
 - **TODO:** Validate `search` in the catalog route, include it in loader dependencies, and wire up the search form.
 - **Skills used:** /review
+
+## 2026-12-20 — Catalog search URL review
+
+- **Did:** Reviewed the catalog search parameter and tested the built app with a mocked API. A direct search filtered the list, Next and Prev kept the filter, and Catalog cleared it on page 1. After the student's fix, a blank search disappeared from both the current address and the Next link. Build, Vitest, Oxlint, and Oxfmt passed.
+- **Options considered:** Keep the search optional and send it together with the page in loader dependencies and pagination links.
+- **Decision & justification:** Continued with the recorded query-string schema for collection settings.
+- **Concepts explained:** Search joins page as a loader dependency, so changing only the filter reloads the list. An omitted validation result key can leave a raw blank query parameter in generated links.
+- **TODO:** Add the search form with a reset to page 1 on submission.
+- **Skills used:** /review

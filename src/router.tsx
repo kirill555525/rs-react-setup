@@ -7,7 +7,7 @@ import { fetchCharacterPage } from './characters';
 
 function CatalogRoute() {
   const { results, info } = indexRoute.useLoaderData();
-  const { page } = indexRoute.useSearch();
+  const { page, search } = indexRoute.useSearch();
 
   return (
     <>
@@ -15,10 +15,10 @@ function CatalogRoute() {
       <p>
         Page {page} of {info.pages}
       </p>
-      <Link to="/" search={{ page: page + 1 }} disabled={page >= info.pages}>
+      <Link to="/" search={{ page: page + 1, search }} disabled={page >= info.pages}>
         Next
       </Link>
-      <Link to="/" search={{ page: page - 1 }} disabled={page === 1}>
+      <Link to="/" search={{ page: page - 1, search }} disabled={page === 1}>
         Prev
       </Link>
     </>
@@ -27,20 +27,27 @@ function CatalogRoute() {
 
 const rootRoute = createRootRoute({ component: RootLayout, notFoundComponent: NotFoundPage });
 
+type CatalogSearch = {
+  page: number;
+  search?: string;
+};
+
 const indexRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/',
-  validateSearch: (params) => {
-    const page = typeof params.page === 'number' ? params.page : Number.NaN;
+  validateSearch: (params): CatalogSearch => {
+    let page = typeof params.page === 'number' ? params.page : Number.NaN;
 
-    if (Number.isSafeInteger(page) && page > 0) {
-      return { page };
+    const search = typeof params.search === 'string' ? params.search.trim() : '';
+
+    if (!(Number.isSafeInteger(page) && page > 0)) {
+      page = 1;
     }
 
-    return { page: 1 };
+    return { page, search: search === '' ? undefined : search };
   },
-  loaderDeps: ({ search }) => ({ page: search.page }),
-  loader: ({ deps }) => fetchCharacterPage(deps.page),
+  loaderDeps: ({ search }) => ({ page: search.page, search: search.search }),
+  loader: ({ deps }) => fetchCharacterPage(deps.page, deps.search),
   component: CatalogRoute,
 });
 
