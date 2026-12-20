@@ -1,8 +1,9 @@
-import { createRootRoute, createRoute, Outlet, createRouter } from '@tanstack/react-router';
+import { createRootRoute, createRoute, createRouter } from '@tanstack/react-router';
 import { App } from './App';
 import { AboutPage } from './AboutPage';
+import { RootLayout } from './RootLayout';
 
-const rootRoute = createRootRoute({ component: Outlet });
+const rootRoute = createRootRoute({ component: RootLayout });
 
 const indexRoute = createRoute({
   getParentRoute: () => rootRoute,
@@ -19,3 +20,9 @@ const aboutRoute = createRoute({
 const routeTree = rootRoute.addChildren([indexRoute, aboutRoute]);
 
 export const router = createRouter({ routeTree });
+
+declare module '@tanstack/react-router' {
+  interface Register {
+    router: typeof router;
+  }
+}

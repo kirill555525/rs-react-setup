@@ -51,3 +51,12 @@
 - **Concepts explained:** Named imports require a matching export. Component props need an explicit type when TypeScript cannot infer it, and the route definition does not supply an author name.
 - **TODO:** Decide where the author name comes from, resolve TS7006, and verify `/about` in the browser.
 - **Skills used:** /debug-coach
+
+## 2026-12-20 — Shared navigation review
+
+- **Did:** Reviewed `RootLayout` and the registered TanStack Router type. Build, Vitest, Oxlint, and Oxfmt passed. Chromium confirmed both links, browser Back, and internal navigation within the same document.
+- **Options considered:** Used TanStack Router `Link` for the two local routes and kept the HTML anchor for the course website. Reading: TanStack Router Type Safety and TypeScript Module Augmentation.
+- **Decision & justification:** Continued with the recorded choice of type-safe, code-based routing. The root route renders shared navigation and its `Outlet`.
+- **Concepts explained:** Module augmentation, interface merging, the type query `typeof router`, and compile-time checks for route links. A temporary TypeScript check confirmed that `/abotu` is rejected with `Register` and accepted without it.
+- **TODO:** Add and verify the local 404 screen. URL schema, testing strategy, and E2E structure remain open for their respective steps.
+- **Skills used:** /review, /explain
