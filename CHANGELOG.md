@@ -148,3 +148,12 @@
 - **Concepts explained:** Nested JSX arrives as the `children` prop. A fragment can group sibling elements without adding an HTML element.
 - **TODO:** The status is now on its own line. Add spacing between Prev and Next, then continue to search.
 - **Skills used:** /debug-coach
+
+## 2026-12-20 — Character search request review
+
+- **Did:** Reviewed the optional name filter in `fetchCharacterPage`. Build, Vitest, Oxlint, and Oxfmt passed. A temporary mocked fetch check confirmed existing calls, blank search, trimming, and URL encoding of an ampersand.
+- **Options considered:** Preserve existing page-only calls and use `URL.searchParams` to add the API's optional `name` filter.
+- **Decision & justification:** Continued with the recorded search-in-query schema. The API receives `name` for a non-empty search.
+- **Concepts explained:** Application search parameters and API filters serve different URLs. `URLSearchParams` encodes parameter values.
+- **TODO:** Validate `search` in the catalog route, include it in loader dependencies, and wire up the search form.
+- **Skills used:** /review

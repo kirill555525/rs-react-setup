@@ -11,9 +11,17 @@ export type CharacterPage = {
   };
 };
 
-export async function fetchCharacterPage(page: number): Promise<CharacterPage> {
-  const uri: string = `https://rickandmortyapi.com/api/character?page=${page}`;
-  const response = await fetch(uri);
+export async function fetchCharacterPage(
+  page: number,
+  search: string = '',
+): Promise<CharacterPage> {
+  const url = new URL('https://rickandmortyapi.com/api/character');
+  url.searchParams.set('page', String(page));
+  search = search.trim();
+  if (search !== '') {
+    url.searchParams.set('name', search);
+  }
+  const response = await fetch(url);
 
   if (!response.ok) {
     throw new Error(`Code: ${response.status}`);
