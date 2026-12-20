@@ -4,7 +4,9 @@ export function NotFoundPage() {
   return (
     <>
       <h1>404 — Page not found</h1>
-      <Link to="/">Back to catalog</Link>
+      <Link to="/" search={{ page: 1 }}>
+        Back to catalog
+      </Link>
     </>
   );
 }

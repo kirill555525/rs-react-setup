@@ -16,7 +16,17 @@ const rootRoute = createRootRoute({ component: RootLayout, notFoundComponent: No
 const indexRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/',
-  loader: () => fetchCharacterPage(1),
+  validateSearch: (params) => {
+    const page = typeof params.page === 'number' ? params.page : Number.NaN;
+
+    if (Number.isSafeInteger(page) && page > 0) {
+      return { page };
+    }
+
+    return { page: 1 };
+  },
+  loaderDeps: ({ search }) => ({ page: search.page }),
+  loader: ({ deps }) => fetchCharacterPage(deps.page),
   component: CatalogRoute,
 });
 

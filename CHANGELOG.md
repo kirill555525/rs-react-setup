@@ -122,3 +122,12 @@
 - **Concepts explained:** Route-scoped loader data, typed props, and keyed list rendering.
 - **TODO:** Read and validate the page number from the URL, then add pagination controls. Unit testing strategy and E2E structure remain open for their respective steps.
 - **Skills used:** /review
+
+## 2026-12-20 — URL page parameter review
+
+- **Did:** Verified in Chromium with a mocked API that page 2 loads, invalid or missing values fall back to page 1, and both catalog links include `?page=1`. A follow-up check passed for the array value `[2]` after the student added the number type check. Build, Vitest, Oxlint, and Oxfmt passed.
+- **Options considered:** Validate the parsed query value before passing it through `loaderDeps` to the loader.
+- **Decision & justification:** Implemented the recorded URL schema with pagination in the query string.
+- **Concepts explained:** `validateSearch` determines the internal page value. `loaderDeps` connects that value to the requested API page. `Number()` can coerce a singleton array to a number.
+- **TODO:** Normalize `/` to an explicit `?page=1` and add pagination controls.
+- **Skills used:** /review
