@@ -1,4 +1,4 @@
-import { createRootRoute, createRoute, createRouter } from '@tanstack/react-router';
+import { createRootRoute, createRoute, createRouter, Link } from '@tanstack/react-router';
 import { App } from './App';
 import { AboutPage } from './AboutPage';
 import { RootLayout } from './RootLayout';
@@ -6,9 +6,23 @@ import { NotFoundPage } from './NotFoundPage';
 import { fetchCharacterPage } from './characters';
 
 function CatalogRoute() {
-  const { results } = indexRoute.useLoaderData();
+  const { results, info } = indexRoute.useLoaderData();
+  const { page } = indexRoute.useSearch();
 
-  return <App characters={results}></App>;
+  return (
+    <>
+      <App characters={results} />
+      <p>
+        Page {page} of {info.pages}
+      </p>
+      <Link to="/" search={{ page: page + 1 }} disabled={page >= info.pages}>
+        Next
+      </Link>
+      <Link to="/" search={{ page: page - 1 }} disabled={page === 1}>
+        Prev
+      </Link>
+    </>
+  );
 }
 
 const rootRoute = createRootRoute({ component: RootLayout, notFoundComponent: NotFoundPage });

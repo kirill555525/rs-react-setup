@@ -131,3 +131,20 @@
 - **Concepts explained:** `validateSearch` determines the internal page value. `loaderDeps` connects that value to the requested API page. `Number()` can coerce a singleton array to a number.
 - **TODO:** Normalize `/` to an explicit `?page=1` and add pagination controls.
 - **Skills used:** /review
+
+## 2026-12-20 — Catalog URL normalization check
+
+- **Did:** Checked the existing router in Chromium with a mocked API. Direct visits to `/`, `/?page=abc`, and `/?page=1&page=2` finished at `/?page=1` and requested page 1 once. `/?page=2` remained unchanged and requested page 2.
+- **Options considered:** Rely on the canonical URLs produced by the current router configuration or add a separate redirect before loading.
+- **Decision & justification:** The recorded explicit-page URL schema is already met by the current configuration in the checked cases. A separate redirect was unnecessary.
+- **Concepts explained:** Checked the final browser address separately from the page number sent to the API.
+- **TODO:** Add pagination links using the validated page and the total page count returned by the loader.
+
+## 2026-12-20 — Pagination layout debugging
+
+- **Did:** Reproduced TS2322 when pagination markup was passed to an `App` without a `children` prop. After the fragment fix, build, Vitest, Oxlint, and Oxfmt passed. Chromium with a mocked API verified the URL, page number, character list, Next and Prev links, browser Back, and disabled boundary controls.
+- **Options considered:** Render the catalog and pagination as siblings, or declare and render a `children` slot in `App`.
+- **Decision & justification:** The student chose to render `App` and the pagination controls as siblings in a fragment.
+- **Concepts explained:** Nested JSX arrives as the `children` prop. A fragment can group sibling elements without adding an HTML element.
+- **TODO:** The status is now on its own line. Add spacing between Prev and Next, then continue to search.
+- **Skills used:** /debug-coach
