@@ -86,3 +86,21 @@
 - **Concepts explained:** Primitive TypeScript types, required fields in a structural type, excess property checks for object literals, and the distinction between the annotated shape and the runtime JSON.
 - **TODO:** Use lowercase primitive types, rerun lint, and implement the first character-page fetch.
 - **Skills used:** /review, /explain
+
+## 2026-12-20 — Character page request review
+
+- **Did:** Reviewed `fetchCharacterPage` and the primitive types. Build, Vitest, Oxlint, and Oxfmt passed. A temporary check with a mocked `fetch` confirmed the URL for page 2, returned JSON, and rejection on HTTP 404.
+- **Options considered:** Used native `fetch` and kept the response typed as `unknown` until its shape is validated.
+- **Decision & justification:** Continued with the recorded page-in-query schema and the existing Rick and Morty API request.
+- **Concepts explained:** HTTP success checks and the difference between parsing JSON and validating the API response.
+- **TODO:** Validate the fields used by `CharacterPage` and connect the request to the catalog.
+- **Skills used:** /review
+
+## 2026-12-20 — Character response validation review
+
+- **Did:** Reviewed the student's `isCharacter` and `isCharacterPage` predicates. Build, Oxfmt, and Vitest passed. Oxlint reported one `eqeqeq` warning. Temporary checks with a mocked `fetch` accepted a valid response with extra fields and rejected malformed shapes and HTTP 404.
+- **Options considered:** Validate the fields the catalog uses at the API boundary with TypeScript type predicates.
+- **Decision & justification:** The student used the previously defined `CharacterPage` contract to narrow parsed JSON before returning it to the caller.
+- **Concepts explained:** Safe property checks, `.every(isCharacter)`, and narrowing from `unknown` after a type predicate succeeds.
+- **TODO:** Use a strict comparison for the null check and connect the validated page request to the catalog.
+- **Skills used:** /review
