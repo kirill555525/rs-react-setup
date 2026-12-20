@@ -23,6 +23,10 @@ export async function fetchCharacterPage(
   }
   const response = await fetch(url);
 
+  if (response.status === 404 && page === 1 && search.trim() !== '') {
+    return { results: [], info: { pages: 0 } };
+  }
+
   if (!response.ok) {
     throw new Error(`Code: ${response.status}`);
   }

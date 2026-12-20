@@ -28,15 +28,20 @@ function CatalogRoute() {
         key={search ?? ''}
       ></SearchForm>
       <App characters={results} />
-      <p>
-        Page {page} of {info.pages}
-      </p>
-      <Link to="/" search={{ page: page + 1, search }} disabled={page >= info.pages}>
-        Next
-      </Link>
-      <Link to="/" search={{ page: page - 1, search }} disabled={page === 1}>
-        Prev
-      </Link>
+
+      {info.pages > 0 ? (
+        <>
+          <p>
+            Page {page} of {info.pages}
+          </p>
+          <Link to="/" search={{ page: page + 1, search }} disabled={page >= info.pages}>
+            Next
+          </Link>
+          <Link to="/" search={{ page: page - 1, search }} disabled={page === 1}>
+            Prev
+          </Link>
+        </>
+      ) : null}
     </>
   );
 }

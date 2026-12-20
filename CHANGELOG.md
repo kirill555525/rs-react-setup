@@ -175,3 +175,12 @@
 - **Concepts explained:** The form reports the draft value through a callback. The catalog route applies a search by navigating with `page: 1` and the new filter. A key based on the applied filter resets the input when the URL changes.
 - **TODO:** Handle an empty search result and check that the user can edit the search again.
 - **Skills used:** /review, /explain
+
+## 2026-12-21 — Empty search state review
+
+- **Did:** Verified with mocked requests that a first-page search HTTP 404 returns an empty character page and that other tested HTTP failures still reject. After the student fixed the conditional JSX, build, Vitest, Oxlint, and Oxfmt passed. Chromium confirmed the empty message, hidden pagination, and a successful second search from the same form.
+- **Options considered:** Keep the search form and main view visible and conditionally render the pagination block.
+- **Decision & justification:** Continued with the recorded URL-driven search. The student implemented the empty response and empty view.
+- **Concepts explained:** Each ternary branch must be one expression. A fragment groups the pagination label and links, and `null` represents an invisible branch.
+- **TODO:** Add the nested character detail view.
+- **Skills used:** /review, /explain

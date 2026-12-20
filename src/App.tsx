@@ -13,14 +13,18 @@ export function App({ characters }: { characters: Character[] }) {
   return (
     <main>
       <h1>Character Catalog</h1>
-      <ul>
-        {characters.map((character) => (
-          <li key={character.id}>
-            {character.name}
-            <img src={character.image} alt={character.name} />
-          </li>
-        ))}
-      </ul>
+      {characters.length === 0 ? (
+        <p>No characters found</p>
+      ) : (
+        <ul>
+          {characters.map((character) => (
+            <li key={character.id}>
+              {character.name}
+              <img src={character.image} alt={character.name} />
+            </li>
+          ))}
+        </ul>
+      )}
     </main>
   );
 }
