@@ -317,3 +317,12 @@
 - **Concepts explained:** The same locator can check that the detail heading is initially hidden, appears after clicking the character, and disappears after closing. URL and list assertions verify that page 2 is preserved throughout.
 - **TODO:** Cover search and 404 in Playwright.
 - **Skills used:** /e2e-review
+
+## 2026-12-21 — Playwright catalog search review
+
+- **Did:** Reviewed the student's inline search scenario. It starts with Morty on page 2, submits a search for `rick`, and verifies the new URL, page 1, Rick's appearance, and Morty's disappearance. All three E2E specs passed in headless Chromium against a fresh build. Build, Oxlint, and Oxfmt also passed.
+- **Options considered:** Continued with inline actions and assertions. The spec intercepts the catalog request for page 2 and the filtered request for page 1 separately.
+- **Decision & justification:** Continued with the student's recorded choice of inline specs and user-visible assertions.
+- **Concepts explained:** `fill` updates the search input before form submission. URL and result assertions verify that search resets pagination and replaces the previous results.
+- **TODO:** Cover 404 in Playwright.
+- **Skills used:** /e2e-review

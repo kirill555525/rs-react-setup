@@ -36,6 +36,19 @@ const mortyDetailsResponse = {
   },
 };
 
+const rickSearchResponse = {
+  json: {
+    info: { pages: 1 },
+    results: [
+      {
+        id: 1,
+        name: 'Rick Sanchez',
+        image: 'rick.png',
+      },
+    ],
+  },
+};
+
 test('navigates to the next catalog page', async ({ page }) => {
   await page.route('https://rickandmortyapi.com/api/character?*', async (route) => {
     const requestUrl = new URL(route.request().url());
@@ -111,4 +124,40 @@ test('opens and closes character details', async ({ page }) => {
   await expect(detailsHeading).not.toBeVisible();
   await expect(characterLink).toBeVisible();
   await expect(page.getByText('Page 2 of 2')).toBeVisible();
+});
+
+test('resets pagination when searching for a character', async ({ page }) => {
+  await page.route('https://rickandmortyapi.com/api/character?page=2', async (route) => {
+    await route.fulfill(secondPageResponse);
+  });
+
+  await page.route('https://rickandmortyapi.com/api/character?page=1&name=rick', async (route) => {
+    await route.fulfill(rickSearchResponse);
+  });
+
+  await page.goto('/?page=2');
+
+  const mortyLink = page.getByRole('link', {
+    name: 'Morty Smith',
+  });
+
+  await expect(mortyLink).toBeVisible();
+  await expect(page.getByText('Page 2 of 2')).toBeVisible();
+
+  const searchInput = page.getByRole('textbox', {
+    name: 'Search by name',
+  });
+
+  await searchInput.fill('rick');
+
+  await page.getByRole('button', { name: 'Search' }).click();
+
+  await expect(page).toHaveURL(
+    (url) => url.searchParams.get('page') === '1' && url.searchParams.get('search') === 'rick',
+  );
+
+  await expect(page.getByRole('link', { name: 'Rick Sanchez' })).toBeVisible();
+
+  await expect(page.getByText('Page 1 of 1')).toBeVisible();
+  await expect(mortyLink).not.toBeVisible();
 });
