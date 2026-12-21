@@ -78,13 +78,27 @@ const indexRoute = createRoute({
   path: '/',
 });
 
+function CharacterDetailsRoute() {
+  const { characterId } = characterRoute.useParams();
+  return <h2>Character {characterId}</h2>;
+}
+
+const characterRoute = createRoute({
+  getParentRoute: () => catalogRoute,
+  path: 'character/$characterId',
+  component: CharacterDetailsRoute,
+});
+
 const aboutRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: 'about',
   component: AboutPage,
 });
 
-const routeTree = rootRoute.addChildren([catalogRoute.addChildren([indexRoute]), aboutRoute]);
+const routeTree = rootRoute.addChildren([
+  catalogRoute.addChildren([indexRoute, characterRoute]),
+  aboutRoute,
+]);
 
 export const router = createRouter({ routeTree });
 

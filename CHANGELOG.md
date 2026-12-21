@@ -193,3 +193,12 @@
 - **Concepts explained:** A pathless layout participates in rendering and loading without adding a URL segment. Its outlet receives the matched child.
 - **TODO:** Add the nested `character/$characterId` route and verify its content appears alongside the list.
 - **Skills used:** /review, /explain
+
+## 2026-12-21 — Nested character route review
+
+- **Did:** Reviewed the student's character route and its registration under the catalog. Build, Vitest, Oxlint, and Oxfmt passed. Chromium with a mocked API verified that a direct character URL and a reload show the route ID alongside the filtered list. The index route leaves the details outlet empty.
+- **Options considered:** Match the selected character with a path parameter and inherit the catalog's page and search parameters.
+- **Decision & justification:** Implemented the previously recorded URL schema using the catalog's shared layout and its nested detail route.
+- **Concepts explained:** A nested route reads its own path parameter while the parent keeps rendering the shared collection.
+- **TODO:** Load and display character details, add a loading indicator, and connect the open and close links.
+- **Skills used:** /review
