@@ -291,3 +291,20 @@
 - **Concepts explained:** Typing and submitting the form trigger the search navigation. The app stores `search` in its URL and maps it to `name` in the API request. `URLSearchParams` checks the in-memory URL by individual parameter.
 - **TODO:** Decide the Playwright scenarios and spec structure.
 - **Skills used:** /review, /explain
+
+## 2026-12-21 — Playwright scope and inline spec structure
+
+- **Did:** Reviewed the existing Playwright configuration and starter spec. Agreed on the four required scenarios and pagination as the first one. The starter spec launched Chromium and the built app, but the external API request was denied in this environment. A separate browser check verified that the built app renders the catalog with an intercepted response.
+- **Options considered:** Inline actions and assertions in each spec, or a page object with reusable catalog actions. Considered repeated actions and how easy each spec will be to read and debug. Reading: `docs/README.md` (E2E scope & structure) and `docs/TASK.md` (Feature 9).
+- **Decision & justification:** «Выбираю вариант A (inline), поскольку сценариев немного и нет необходимости создавать дополнительные абстракции. Такой подход позволит быстрее написать тесты и упростит их чтение. Начнём с пагинации».
+- **Concepts explained:** Playwright opens the built app in Chromium. A locator identifies a UI element, while web assertions wait for visible content or URL changes.
+- **TODO:** Write and verify the pagination spec, then cover opening and closing character details, search, and 404.
+
+## 2026-12-21 — Playwright catalog pagination review
+
+- **Did:** Reviewed the student's inline spec. After the student moved both response objects above the test, Chromium passed the scenario against the built app with a separately managed preview server. Build, Oxlint, and formatting also passed.
+- **Options considered:** Used the recorded inline structure. The browser intercepts the external catalog request and serves distinct data for pages 1 and 2.
+- **Decision & justification:** Continued with the student's choice to start the Playwright suite with pagination and keep test actions and assertions inline.
+- **Concepts explained:** The spec checks that clicking Next changes the query parameter, the displayed page number, and the loaded character.
+- **TODO:** Cover opening and closing details, search, and 404.
+- **Skills used:** /e2e-review
