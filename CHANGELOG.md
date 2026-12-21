@@ -247,3 +247,12 @@
 - **Concepts explained:** A route-specific error component handles detail-loader failures while the parent still renders.
 - **TODO:** Arrange the catalog and details side by side, then review testing strategy and Playwright scope.
 - **Skills used:** /review
+
+## 2026-12-21 — Catalog and detail layout review
+
+- **Did:** Reviewed the flex layout. Build, Vitest, Oxlint, and Oxfmt passed. After the student's CSS fix, Chromium with 300 px API-sized images confirmed side-by-side content at 1200 px, stacking at 480 and 320 px without horizontal overflow, and a full-width catalog after closing details.
+- **Options considered:** Keep the catalog and detail outlet as siblings in a wrapping flex container and hide the empty outlet area.
+- **Decision & justification:** The student used a flex layout to show the catalog and detail together while retaining the existing URL and navigation.
+- **Concepts explained:** Flex wrapping, the automatic minimum size of flex items, and limiting images to their container width.
+- **TODO:** Discuss unit testing strategy and Playwright scope.
+- **Skills used:** /review

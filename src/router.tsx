@@ -5,6 +5,7 @@ import { RootLayout } from './RootLayout';
 import { NotFoundPage } from './NotFoundPage';
 import { fetchCharacterById, fetchCharacterPage } from './characters';
 import { SearchForm } from './SearchForm';
+import './catalog.css';
 
 function CatalogRoute() {
   const { results, info } = catalogRoute.useLoaderData();
@@ -21,29 +22,33 @@ function CatalogRoute() {
   }
 
   return (
-    <>
-      <SearchForm
-        initialSearch={search ?? ''}
-        onSearch={handleSearch}
-        key={search ?? ''}
-      ></SearchForm>
-      <App characters={results} page={page} search={search} />
+    <div className="catalog-layout">
+      <div className="catalog-list">
+        <SearchForm
+          initialSearch={search ?? ''}
+          onSearch={handleSearch}
+          key={search ?? ''}
+        ></SearchForm>
+        <App characters={results} page={page} search={search} />
 
-      {info.pages > 0 ? (
-        <>
-          <p>
-            Page {page} of {info.pages}
-          </p>
-          <Link to="/" search={{ page: page + 1, search }} disabled={page >= info.pages}>
-            Next
-          </Link>
-          <Link to="/" search={{ page: page - 1, search }} disabled={page === 1}>
-            Prev
-          </Link>
-        </>
-      ) : null}
-      <Outlet />
-    </>
+        {info.pages > 0 ? (
+          <>
+            <p>
+              Page {page} of {info.pages}
+            </p>
+            <Link to="/" search={{ page: page + 1, search }} disabled={page >= info.pages}>
+              Next
+            </Link>
+            <Link to="/" search={{ page: page - 1, search }} disabled={page === 1}>
+              Prev
+            </Link>
+          </>
+        ) : null}
+      </div>
+      <div className="catalog-details">
+        <Outlet />
+      </div>
+    </div>
   );
 }
 
