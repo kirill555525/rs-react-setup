@@ -335,3 +335,28 @@
 - **Concepts explained:** A client-side 404 is verified by its visible heading and recovery link. The return click must restore both the catalog URL and its content.
 - **TODO:** Deploy the app with an SPA fallback and verify direct navigation on the hosted build.
 - **Skills used:** /e2e-review
+
+## 2026-12-21 — GitHub Pages deployment choice
+
+- **Did:** Recorded the hosting choice and verified that the GitHub repository path is `kirill555525/rs-react-setup`. Reviewed the student's router basepath change. The Pages build rendered the catalog at `/rs-react-setup/?page=2`, generated a prefixed details link, and loaded details after a refresh with a simulated GitHub Pages 404 response containing the app shell. The standard build, four Playwright tests, four Vitest tests with coverage, lint, and formatting passed.
+- **Options considered:** GitHub Pages, Netlify, or Vercel. Compared repository integration, build output publishing, and handling direct links in a client-side router. Reading: `docs/TASK.md` (Technical Requirements) and Vite's GitHub Pages deployment guide.
+- **Decision & justification:** GitHub Pages. «У меня уже есть опыт с ним».
+- **Concepts explained:** On a repository Pages URL, Vite needs the base path for assets and TanStack Router needs the same prefix for navigation and route matching. GitHub Pages can serve the app shell through its custom `404.html` for a direct request to a nested path.
+- **TODO:** Publish from `gh-pages`, include the generated `404.html`, and verify direct links on the hosted app.
+
+## 2026-12-21 — GitHub Pages branch publishing choice
+
+- **Did:** Confirmed the current source changes are limited to the router basepath and the decision log. The build output is ignored by Git on the working branch.
+- **Options considered:** Publish generated files to a dedicated `gh-pages` branch, or build and publish through a custom GitHub Actions workflow. Reading: GitHub Pages publishing sources.
+- **Decision & justification:** Chose branch publishing so the current source goes to the working branch and the generated site is published in a separate deployment commit.
+- **Concepts explained:** The working branch contains the reviewable source. The publishing branch contains the generated site at its root, including `index.html`, the fallback `404.html`, and the build assets.
+- **TODO:** Push the source branch, publish the build, select the Pages source, and verify the hosted catalog and direct details links.
+
+## 2026-12-21 — Catalog styling review
+
+- **Did:** Reviewed the student's catalog, pagination, and details styling. Build, lint, formatting, four Vitest tests, and four Playwright tests passed. Statement and line coverage remained at 84.05%.
+- **Options considered:** Checked the responsive layout at the breakpoint and checked the sticky details panel in a short desktop viewport.
+- **Decision & justification:** The student updated the catalog styling and grouped the pagination controls. The review focused on preserving catalog and details navigation.
+- **Concepts explained:** Flex item sizes, spacing, and page padding determine when a layout wraps. A sticky panel taller than the viewport can keep its lower controls out of view while the catalog scrolls.
+- **TODO:** Align the mobile breakpoint with the flex layout and make Close details reachable on short desktop viewports.
+- **Skills used:** /review

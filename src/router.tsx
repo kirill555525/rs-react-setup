@@ -32,17 +32,19 @@ function CatalogRoute() {
         <App characters={results} page={page} search={search} />
 
         {info.pages > 0 ? (
-          <>
-            <p>
-              Page {page} of {info.pages}
-            </p>
-            <Link to="/" search={{ page: page + 1, search }} disabled={page >= info.pages}>
-              Next
-            </Link>
+          <div className="pagination">
             <Link to="/" search={{ page: page - 1, search }} disabled={page === 1}>
               Prev
             </Link>
-          </>
+
+            <p>
+              Page {page} of {info.pages}
+            </p>
+
+            <Link to="/" search={{ page: page + 1, search }} disabled={page >= info.pages}>
+              Next
+            </Link>
+          </div>
         ) : null}
       </div>
       <div className="catalog-details">
