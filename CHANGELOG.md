@@ -202,3 +202,12 @@
 - **Concepts explained:** A nested route reads its own path parameter while the parent keeps rendering the shared collection.
 - **TODO:** Load and display character details, add a loading indicator, and connect the open and close links.
 - **Skills used:** /review
+
+## 2026-12-21 — Character details request review
+
+- **Did:** Reviewed the student's `CharacterDetails` type, predicate, and fetch function. An in-memory check with mocked fetch verified the single-character URL, valid details, invalid fields, and HTTP 404. Oxfmt and Vitest passed. TypeScript and Oxlint flagged the unexported, unused function.
+- **Options considered:** Extend the existing character type and reuse its predicate before checking the detail-specific fields.
+- **Decision & justification:** The student reused the shared character contract and prepared a separate request for the selected character.
+- **Concepts explained:** Intersection types, composition of type predicates, and exporting a function for the route loader to import.
+- **TODO:** Export `fetchCharacterById`, rerun build and lint, and connect the function to the detail loader.
+- **Skills used:** /review

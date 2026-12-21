@@ -64,3 +64,34 @@ function isCharacterPage(value: unknown): value is CharacterPage {
     typeof value.info.pages === 'number'
   );
 }
+
+export type CharacterDetails = Character & {
+  status: string;
+  species: string;
+};
+
+function isCharacterDetails(value: unknown): value is CharacterDetails {
+  return (
+    isCharacter(value) &&
+    'status' in value &&
+    typeof value.status === 'string' &&
+    'species' in value &&
+    typeof value.species === 'string'
+  );
+}
+
+export async function fetchCharacterById(id: number): Promise<CharacterDetails> {
+  const url = new URL(`https://rickandmortyapi.com/api/character/${id}`);
+  const response = await fetch(url);
+
+  if (!response.ok) {
+    throw new Error(`Code: ${response.status}`);
+  }
+
+  const data: unknown = await response.json();
+  if (!isCharacterDetails(data)) {
+    throw new Error('Unexpected response');
+  }
+
+  return data;
+}
