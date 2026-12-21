@@ -256,3 +256,20 @@
 - **Concepts explained:** Flex wrapping, the automatic minimum size of flex items, and limiting images to their container width.
 - **TODO:** Discuss unit testing strategy and Playwright scope.
 - **Skills used:** /review
+
+## 2026-12-21 — Integration testing and network mocking strategy
+
+- **Did:** Recorded the testing strategy. The existing heading test passed, and the initial Vitest coverage report showed 1.44% statements. Restored the previous dependency manifest and lockfile and reinstalled the locked dependencies after the student revised the network mocking choice.
+- **Options considered:** Separate API tests plus route tests, or primarily test the real router and rendered UI through RTL. Compared Vitest `fetch` stubs with MSW request handlers for reuse and failure cases. Reading: `docs/README.md` (Unit testing strategy) and Vitest's Mocking Requests guide.
+- **Decision & justification:** «Выбираю вариант B, потому что хочу проверять приложение с точки зрения пользователя. Интеграционные тесты позволяют проверить совместную работу маршрутов, загрузчиков и компонентов, не привязываясь к внутренней реализации отдельных функций». The student revised the earlier MSW choice: «Для начала надо освоить подмену fetch Vitest».
+- **Concepts explained:** Integration tests can exercise routing, data loading, and the visible interface together. A Vitest `fetch` stub can supply deterministic `Response` objects for those tests.
+- **TODO:** Add the first route integration test with a Vitest `fetch` stub. Playwright scope and structure remain open for their own step.
+
+## 2026-12-21 — Direct catalog URL integration test
+
+- **Did:** Reviewed the student's test opening `/?page=2` with the real route tree and a stubbed fetch. The test finds the character link from the response and checks the pagination text. After the student returned a promise explicitly in both branches of the fetch stub, both Vitest tests, the build, Oxlint, and formatting for the test file passed.
+- **Options considered:** Used the previously recorded RTL integration and Vitest fetch-stub strategy.
+- **Decision & justification:** Continued with the student's recorded choice to test routing, data loading, and the interface together.
+- **Concepts explained:** `screen.findByRole` waits for a matching element by accessibility role and name. `screen.getByText` looks for matching text immediately.
+- **TODO:** Cover detail routing and check coverage. Playwright scope and structure remain open.
+- **Skills used:** /review, /explain

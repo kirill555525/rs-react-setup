@@ -136,7 +136,7 @@ const aboutRoute = createRoute({
   component: AboutPage,
 });
 
-const routeTree = rootRoute.addChildren([
+export const routeTree = rootRoute.addChildren([
   catalogRoute.addChildren([indexRoute, characterRoute]),
   aboutRoute,
 ]);
