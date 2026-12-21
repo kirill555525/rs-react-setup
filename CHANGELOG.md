@@ -282,3 +282,12 @@
 - **Concepts explained:** `userEvent.setup()` creates a session for simulated input. `user.click()` performs the interaction, and `findByRole` waits separately for the result rendered after data loading.
 - **TODO:** Add coverage for remaining routing behavior and rerun the threshold check. Playwright scope and structure remain open.
 - **Skills used:** /review, /explain
+
+## 2026-12-21 — Search resets pagination integration test
+
+- **Did:** Reviewed the student's search test, which starts on page 2, submits the search form, and verifies the new results, page indicator, and URL parameters. After the student extracted the fetch handler, all four Vitest tests, the coverage thresholds, the build, Oxlint, and Oxfmt passed. Coverage reached 84.05% statements and lines, 81.25% branches, and 88.46% functions.
+- **Options considered:** Continued with the recorded real-router integration approach. The fetch stub distinguishes the initial catalog load and the filtered load using query parameters on the same endpoint.
+- **Decision & justification:** Continued with the student's recorded choice to verify behavior through the rendered interface and real route tree with only the network substituted.
+- **Concepts explained:** Typing and submitting the form trigger the search navigation. The app stores `search` in its URL and maps it to `name` in the API request. `URLSearchParams` checks the in-memory URL by individual parameter.
+- **TODO:** Decide the Playwright scenarios and spec structure.
+- **Skills used:** /review, /explain
