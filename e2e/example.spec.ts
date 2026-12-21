@@ -161,3 +161,35 @@ test('resets pagination when searching for a character', async ({ page }) => {
   await expect(page.getByText('Page 1 of 1')).toBeVisible();
   await expect(mortyLink).not.toBeVisible();
 });
+
+test('shows 404 page and returns to the catalog', async ({ page }) => {
+  await page.route('https://rickandmortyapi.com/api/character?page=1', async (route) => {
+    await route.fulfill(firstPageResponse);
+  });
+
+  await page.goto('/missing-catalog-route');
+
+  const notFoundHeading = page.getByRole('heading', {
+    name: '404 — Page not found',
+  });
+
+  await expect(notFoundHeading).toBeVisible();
+
+  const backLink = page.getByRole('link', {
+    name: 'Back to catalog',
+  });
+
+  await expect(backLink).toBeVisible();
+
+  await backLink.click();
+
+  await expect(page).toHaveURL(
+    (url) => url.pathname === '/' && url.searchParams.get('page') === '1',
+  );
+
+  await expect(page.getByRole('link', { name: 'Rick Sanchez' })).toBeVisible();
+
+  await expect(page.getByText('Page 1 of 2')).toBeVisible();
+
+  await expect(notFoundHeading).not.toBeVisible();
+});

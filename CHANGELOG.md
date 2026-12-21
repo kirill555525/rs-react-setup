@@ -326,3 +326,12 @@
 - **Concepts explained:** `fill` updates the search input before form submission. URL and result assertions verify that search resets pagination and replaces the previous results.
 - **TODO:** Cover 404 in Playwright.
 - **Skills used:** /e2e-review
+
+## 2026-12-21 — Playwright 404 review and suite verification
+
+- **Did:** Reviewed the student's inline scenario for an unknown URL and return to page 1. All four required E2E scenarios passed in headless Chromium against a fresh build. All four Vitest tests, coverage thresholds, build, Oxlint, and Oxfmt passed. Statement and line coverage was 84.05%.
+- **Options considered:** Continued with inline actions and assertions. The 404 is triggered by a direct navigation to an unknown route, and only the catalog request after returning is intercepted.
+- **Decision & justification:** Continued with the student's recorded inline structure and checked the error and recovery through visible UI and the URL.
+- **Concepts explained:** A client-side 404 is verified by its visible heading and recovery link. The return click must restore both the catalog URL and its content.
+- **TODO:** Deploy the app with an SPA fallback and verify direct navigation on the hosted build.
+- **Skills used:** /e2e-review
