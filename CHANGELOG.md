@@ -308,3 +308,12 @@
 - **Concepts explained:** The spec checks that clicking Next changes the query parameter, the displayed page number, and the loaded character.
 - **TODO:** Cover opening and closing details, search, and 404.
 - **Skills used:** /e2e-review
+
+## 2026-12-21 — Playwright character details review
+
+- **Did:** Reviewed the student's inline scenario for opening and closing Morty's details from page 2. Both E2E specs passed in headless Chromium against a freshly built app. Build, Oxlint, and Oxfmt also passed.
+- **Options considered:** Continued with inline actions and assertions. The spec reuses the second-page response for the list and intercepts the details endpoint separately.
+- **Decision & justification:** Continued with the student's recorded choice to keep E2E scenarios inline and cover actions from the user's perspective.
+- **Concepts explained:** The same locator can check that the detail heading is initially hidden, appears after clicking the character, and disappears after closing. URL and list assertions verify that page 2 is preserved throughout.
+- **TODO:** Cover search and 404 in Playwright.
+- **Skills used:** /e2e-review
