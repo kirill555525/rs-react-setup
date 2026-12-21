@@ -2,6 +2,8 @@ name: CI
 
 on:
   push:
+    branches-ignore:
+      - gh-pages
 
 permissions:
   contents: read
