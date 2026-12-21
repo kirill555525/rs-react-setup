@@ -6,15 +6,40 @@
  * assistant, and build it in small, understood steps. Replace this component as
  * you go, and record each decision in CHANGELOG.md.
  */
-export function App() {
+
+import { Link } from '@tanstack/react-router';
+import type { Character } from './characters';
+
+export function App({
+  characters,
+  page,
+  search,
+}: {
+  characters: Character[];
+  page: number;
+  search?: string;
+}) {
   return (
     <main>
-      <h1>Character Catalog — start here</h1>
-      <p>
-        Open <code>TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>CLAUDE.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
+      <h1>Character Catalog</h1>
+      {characters.length === 0 ? (
+        <p>No characters found</p>
+      ) : (
+        <ul>
+          {characters.map((character) => (
+            <li key={character.id}>
+              <Link
+                to="/character/$characterId"
+                params={{ characterId: String(character.id) }}
+                search={{ page, search }}
+              >
+                {character.name}
+              </Link>
+              <img src={character.image} alt={character.name} />
+            </li>
+          ))}
+        </ul>
+      )}
     </main>
   );
 }
