@@ -1,0 +1,1 @@
+.catalog-layout{flex-wrap:wrap;align-items:flex-start;gap:1rem;display:flex}.catalog-list{flex:2 20rem;min-width:0}.catalog-details{flex:16rem;min-width:0}.catalog-details:empty{display:none}.catalog-layout img{max-width:100%;height:auto}
