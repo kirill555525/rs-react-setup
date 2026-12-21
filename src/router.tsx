@@ -3,7 +3,7 @@ import { App } from './App';
 import { AboutPage } from './AboutPage';
 import { RootLayout } from './RootLayout';
 import { NotFoundPage } from './NotFoundPage';
-import { fetchCharacterPage } from './characters';
+import { fetchCharacterById, fetchCharacterPage } from './characters';
 import { SearchForm } from './SearchForm';
 
 function CatalogRoute() {
@@ -79,13 +79,29 @@ const indexRoute = createRoute({
 });
 
 function CharacterDetailsRoute() {
-  const { characterId } = characterRoute.useParams();
-  return <h2>Character {characterId}</h2>;
+  const character = characterRoute.useLoaderData();
+  return (
+    <>
+      <h2>Character {character.name}</h2>
+      <img src={character.image} alt={character.name} />
+      <p>Status {character.status}</p>
+      <p>Species {character.species}</p>
+    </>
+  );
 }
 
 const characterRoute = createRoute({
   getParentRoute: () => catalogRoute,
   path: 'character/$characterId',
+  loader: ({ params }) => {
+    const id = Number(params.characterId);
+
+    if (!(Number.isSafeInteger(id) && id > 0 && String(id) === params.characterId)) {
+      throw new Error('Invalid character ID');
+    }
+
+    return fetchCharacterById(id);
+  },
   component: CharacterDetailsRoute,
 });
 

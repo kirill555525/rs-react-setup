@@ -211,3 +211,12 @@
 - **Concepts explained:** Intersection types, composition of type predicates, and exporting a function for the route loader to import.
 - **TODO:** Export `fetchCharacterById`, rerun build and lint, and connect the function to the detail loader.
 - **Skills used:** /review
+
+## 2026-12-21 — Character details loader review
+
+- **Did:** Reviewed the student's character ID validation and detail loader. Build, Vitest, Oxlint, and Oxfmt passed. Chromium with a mocked API verified the details alongside the filtered list and that a malformed ID sends no detail request. Invalid IDs and a detail HTTP 404 currently show the generic router error screen.
+- **Options considered:** Read the character ID from the child path and use the existing loader result to render details.
+- **Decision & justification:** The student connected `fetchCharacterById` to the nested route based on the recorded URL schema.
+- **Concepts explained:** Path parameters are strings at the route boundary. The loader validates and converts the ID, and its resolved data drives the detail view.
+- **TODO:** Add the open and close links and the loading indicator. Keep catalog context available when character details fail to load.
+- **Skills used:** /review
