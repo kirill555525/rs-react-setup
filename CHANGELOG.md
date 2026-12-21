@@ -184,3 +184,12 @@
 - **Concepts explained:** Each ternary branch must be one expression. A fragment groups the pagination label and links, and `null` represents an invisible branch.
 - **TODO:** Add the nested character detail view.
 - **Skills used:** /review, /explain
+
+## 2026-12-21 — Catalog layout route review
+
+- **Did:** Reviewed the student's pathless catalog layout and index child. Build, Vitest, Oxlint, and Oxfmt passed. Chromium with a mocked API verified direct filtered URLs, pagination, search reset, About, and the 404 for `/catalog`.
+- **Options considered:** Use a pathless layout to share the catalog across the index and future character route while preserving the recorded URL schema.
+- **Decision & justification:** The student placed the catalog loader and search options on the shared layout and left About at the root.
+- **Concepts explained:** A pathless layout participates in rendering and loading without adding a URL segment. Its outlet receives the matched child.
+- **TODO:** Add the nested `character/$characterId` route and verify its content appears alongside the list.
+- **Skills used:** /review, /explain

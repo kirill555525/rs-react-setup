@@ -1,4 +1,4 @@
-import { createRootRoute, createRoute, createRouter, Link } from '@tanstack/react-router';
+import { createRootRoute, createRoute, createRouter, Link, Outlet } from '@tanstack/react-router';
 import { App } from './App';
 import { AboutPage } from './AboutPage';
 import { RootLayout } from './RootLayout';
@@ -7,9 +7,9 @@ import { fetchCharacterPage } from './characters';
 import { SearchForm } from './SearchForm';
 
 function CatalogRoute() {
-  const { results, info } = indexRoute.useLoaderData();
-  const { page, search } = indexRoute.useSearch();
-  const navigate = indexRoute.useNavigate();
+  const { results, info } = catalogRoute.useLoaderData();
+  const { page, search } = catalogRoute.useSearch();
+  const navigate = catalogRoute.useNavigate();
 
   function handleSearch(value: string) {
     const term = value.trim();
@@ -42,6 +42,7 @@ function CatalogRoute() {
           </Link>
         </>
       ) : null}
+      <Outlet />
     </>
   );
 }
@@ -53,9 +54,9 @@ type CatalogSearch = {
   search?: string;
 };
 
-const indexRoute = createRoute({
+const catalogRoute = createRoute({
   getParentRoute: () => rootRoute,
-  path: '/',
+  id: 'catalog',
   validateSearch: (params): CatalogSearch => {
     let page = typeof params.page === 'number' ? params.page : Number.NaN;
 
@@ -72,13 +73,18 @@ const indexRoute = createRoute({
   component: CatalogRoute,
 });
 
+const indexRoute = createRoute({
+  getParentRoute: () => catalogRoute,
+  path: '/',
+});
+
 const aboutRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: 'about',
   component: AboutPage,
 });
 
-const routeTree = rootRoute.addChildren([indexRoute, aboutRoute]);
+const routeTree = rootRoute.addChildren([catalogRoute.addChildren([indexRoute]), aboutRoute]);
 
 export const router = createRouter({ routeTree });
 
