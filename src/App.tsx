@@ -7,9 +7,18 @@
  * you go, and record each decision in CHANGELOG.md.
  */
 
+import { Link } from '@tanstack/react-router';
 import type { Character } from './characters';
 
-export function App({ characters }: { characters: Character[] }) {
+export function App({
+  characters,
+  page,
+  search,
+}: {
+  characters: Character[];
+  page: number;
+  search?: string;
+}) {
   return (
     <main>
       <h1>Character Catalog</h1>
@@ -19,7 +28,13 @@ export function App({ characters }: { characters: Character[] }) {
         <ul>
           {characters.map((character) => (
             <li key={character.id}>
-              {character.name}
+              <Link
+                to="/character/$characterId"
+                params={{ characterId: String(character.id) }}
+                search={{ page, search }}
+              >
+                {character.name}
+              </Link>
               <img src={character.image} alt={character.name} />
             </li>
           ))}

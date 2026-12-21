@@ -27,7 +27,7 @@ function CatalogRoute() {
         onSearch={handleSearch}
         key={search ?? ''}
       ></SearchForm>
-      <App characters={results} />
+      <App characters={results} page={page} search={search} />
 
       {info.pages > 0 ? (
         <>
@@ -80,12 +80,16 @@ const indexRoute = createRoute({
 
 function CharacterDetailsRoute() {
   const character = characterRoute.useLoaderData();
+  const { page, search } = characterRoute.useSearch();
   return (
     <>
       <h2>Character {character.name}</h2>
       <img src={character.image} alt={character.name} />
       <p>Status {character.status}</p>
       <p>Species {character.species}</p>
+      <Link to="/" search={{ page, search }}>
+        Close details
+      </Link>
     </>
   );
 }

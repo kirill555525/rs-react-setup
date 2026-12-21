@@ -220,3 +220,12 @@
 - **Concepts explained:** Path parameters are strings at the route boundary. The loader validates and converts the ID, and its resolved data drives the detail view.
 - **TODO:** Add the open and close links and the loading indicator. Keep catalog context available when character details fail to load.
 - **Skills used:** /review
+
+## 2026-12-21 — Character navigation review
+
+- **Did:** Reviewed the character links, close link, and updated starter test. Vitest, Oxlint, and Oxfmt passed. TypeScript reported TS2741 because `CatalogRoute` still renders `App` without its required `page` prop.
+- **Options considered:** Pass the current page and search from the catalog route into the links and read the same parameters from the child route when closing details.
+- **Decision & justification:** Continued with the recorded URL schema so opening and closing details can preserve the catalog view.
+- **Concepts explained:** A typed link fills the character path parameter and carries the collection query parameters. Updating a component's props also requires updating its route caller.
+- **TODO:** Pass the current page and search to `App`, rerun the build, and verify open and close navigation in the browser.
+- **Skills used:** /review
