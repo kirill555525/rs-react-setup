@@ -106,6 +106,9 @@ const characterRoute = createRoute({
 
     return fetchCharacterById(id);
   },
+  pendingComponent: () => <output>Loading character...</output>,
+  pendingMs: 0,
+  pendingMinMs: 0,
   component: CharacterDetailsRoute,
 });
 

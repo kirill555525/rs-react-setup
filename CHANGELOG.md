@@ -223,9 +223,18 @@
 
 ## 2026-12-21 — Character navigation review
 
-- **Did:** Reviewed the character links, close link, and updated starter test. Vitest, Oxlint, and Oxfmt passed. TypeScript reported TS2741 because `CatalogRoute` still renders `App` without its required `page` prop.
+- **Did:** Reviewed the character links, close link, and updated starter test. After the student passed the required catalog props, the build passed and Chromium with a mocked API verified opening, closing, browser Back, and preservation of page 2 and the search query. Earlier Vitest, Oxlint, and Oxfmt checks passed.
 - **Options considered:** Pass the current page and search from the catalog route into the links and read the same parameters from the child route when closing details.
 - **Decision & justification:** Continued with the recorded URL schema so opening and closing details can preserve the catalog view.
 - **Concepts explained:** A typed link fills the character path parameter and carries the collection query parameters. Updating a component's props also requires updating its route caller.
-- **TODO:** Pass the current page and search to `App`, rerun the build, and verify open and close navigation in the browser.
+- **TODO:** Add and verify the detail loading indicator, then handle errors within the detail area.
+- **Skills used:** /review
+
+## 2026-12-21 — Detail loading indicator review
+
+- **Did:** Chromium with a held API response confirmed that the loading status appears while the catalog remains visible, then disappears when the details render. Build, Vitest, and Oxfmt passed. Oxlint rejected the suggested `p` with `role="status"` and requested the semantic `output` element.
+- **Options considered:** Use the detail route's pending component and show it while its loader is waiting.
+- **Decision & justification:** The student kept the loading indicator local to the selected character route.
+- **Concepts explained:** The pending component occupies the details outlet until the loader resolves. An `output` element provides the status role through native semantics.
+- **TODO:** Use `output`, rerun lint, and add a detail-specific error view.
 - **Skills used:** /review
