@@ -94,6 +94,18 @@ function CharacterDetailsRoute() {
   );
 }
 
+function CharacterDetailsError() {
+  const { page, search } = catalogRoute.useSearch();
+  return (
+    <>
+      <h2>Could not load character details</h2>
+      <Link to="/" search={{ page, search }}>
+        Close details
+      </Link>
+    </>
+  );
+}
+
 const characterRoute = createRoute({
   getParentRoute: () => catalogRoute,
   path: 'character/$characterId',
@@ -107,6 +119,7 @@ const characterRoute = createRoute({
     return fetchCharacterById(id);
   },
   pendingComponent: () => <output>Loading character...</output>,
+  errorComponent: CharacterDetailsError,
   pendingMs: 0,
   pendingMinMs: 0,
   component: CharacterDetailsRoute,

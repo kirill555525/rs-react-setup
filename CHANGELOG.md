@@ -238,3 +238,12 @@
 - **Concepts explained:** The pending component occupies the details outlet until the loader resolves. An `output` element provides the status role through native semantics.
 - **TODO:** Use `output`, rerun lint, and add a detail-specific error view.
 - **Skills used:** /review
+
+## 2026-12-21 — Character details error review
+
+- **Did:** Reviewed the local detail error view. Build, Vitest, Oxlint, and Oxfmt passed. Chromium with a mocked API verified malformed IDs and HTTP 404 responses, continued access to the catalog and filters, and closing the error without losing the page or search.
+- **Options considered:** Attach the error component to the detail route so the parent catalog remains visible.
+- **Decision & justification:** The student defined a dedicated error screen in the child outlet and reused the catalog search parameters for the close link.
+- **Concepts explained:** A route-specific error component handles detail-loader failures while the parent still renders.
+- **TODO:** Arrange the catalog and details side by side, then review testing strategy and Playwright scope.
+- **Skills used:** /review
