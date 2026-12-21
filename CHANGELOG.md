@@ -273,3 +273,12 @@
 - **Concepts explained:** `screen.findByRole` waits for a matching element by accessibility role and name. `screen.getByText` looks for matching text immediately.
 - **TODO:** Cover detail routing and check coverage. Playwright scope and structure remain open.
 - **Skills used:** /review, /explain
+
+## 2026-12-21 — Character details click integration test
+
+- **Did:** Reviewed the student's test that opens page 2, clicks the character link, and verifies the detail heading, character status, and the continued presence of the catalog pagination. After the student moved the fetch handler out of the test callback, all three Vitest tests, the build, Oxlint, and Oxfmt passed. Coverage reached 75.36% statements and lines, 75% branches, and 76.92% functions. The 80% thresholds for statements and lines are still unmet.
+- **Options considered:** Continued with the recorded real-router integration approach and a Vitest fetch stub. The stub returns one response for the list and another for the details endpoint.
+- **Decision & justification:** Continued with the student's recorded choice to verify routing and loader behavior through the interface.
+- **Concepts explained:** `userEvent.setup()` creates a session for simulated input. `user.click()` performs the interaction, and `findByRole` waits separately for the result rendered after data loading.
+- **TODO:** Add coverage for remaining routing behavior and rerun the threshold check. Playwright scope and structure remain open.
+- **Skills used:** /review, /explain
